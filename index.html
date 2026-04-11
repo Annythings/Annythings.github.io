@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>00:00:00 | Pixel Meow</title>
+    <link rel="icon" type="image/jpeg" href="catyyy.png">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+        body {
+            background-color: #fff1f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            font-family: 'Press Start 2P', cursive;
+            overflow: hidden;
+        }
+
+       .clock-container {
+            width: 1100px; 
+            min-height: 650px; 
+            background: rgba(255, 255, 255, 0.98);
+            border-radius: 40px; 
+            box-shadow: 15px 15px 0px rgba(255, 182, 193, 0.5);
+            border: 10px solid #ffb6c1;
+            display: flex;
+            flex-direction: column;
+            
+            /* 🛠️ เปลี่ยนจาก center เป็น flex-start เพื่อให้ดันขึ้นข้างบนได้ */
+            justify-content: flex-start; 
+            align-items: center;
+            box-sizing: border-box;
+
+            /* 🛠️ ปรับตัวเลขนี้ตามใจชอบ ยิ่งน้อย แมวยิ่งใกล้ขอบบนครับ */
+            padding-top: 20px; 
+        }
+
+        .cat-box {
+            /* 🛠️ เคลียร์ระยะห่างด้านบนให้เป็น 0 */
+            margin-top: 0px;
+            margin-bottom: 5px; /* ระยะห่างระหว่างแมวกับตัวเลข */
+        }
+
+        .cat-box img {
+            width: 250px;
+            height: auto;
+            image-rendering: pixelated;
+        }
+
+        #time {
+            font-size: 110px; 
+            /* 🛠️ ปรับ margin บน-ล่างตัวเลขให้กระชับขึ้น */
+            margin: 20px 0;
+            color: #ff8da1;
+            line-height: 1;
+            font-variant-numeric: tabular-nums;
+            letter-spacing: -5px;
+            white-space: nowrap;
+        }
+
+        #date-display {
+            font-size: 28px;
+            color: #ffb6c1;
+            margin-bottom: 25px;
+            letter-spacing: 2px;
+        }
+
+        #day-name {
+            font-weight: bold;
+        }
+
+        .decoration {
+            font-size: 20px;
+            color: #ff9fb2;
+            line-height: 1.6;
+            text-align: center;
+            max-width: 90%;
+            /* ดึงคำคมลงมาใกล้ขอบล่างนิดนึงให้สมดุลกับด้านบน */
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="clock-container">
+        <div class="cat-box">
+            <img src="cattt.png" alt="Cute Pixel Cat">
+        </div>
+        
+        <div id="time">00:00:00</div>
+        
+        <div id="date-display">
+            <span id="day-name">SATURDAY</span> | <span id="full-date">11 APR 2026</span>
+        </div>
+        
+        <div class="decoration">"HAVE A NICE DAY!"</div>
+    </div>
+
+    <script>
+        const thaiDays = ["SUNDAY", "MONDAY", "TUESDAY", "WEDNESDAY", "THURSDAY", "FRIDAY", "SATURDAY"];
+        const dayColors = ["#ff4d4d", "#ffb300", "#ff66b2", "#00cc66", "#ff9933", "#3399ff", "#9933ff"];
+        const thaiMonths = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"];
+
+        function updateClock() {
+            const now = new Date();
+            
+            const hours = String(now.getHours()).padStart(2, '0');
+            const minutes = String(now.getMinutes()).padStart(2, '0');
+            const seconds = String(now.getSeconds()).padStart(2, '0');
+            const timeStr = `${hours}:${minutes}:${seconds}`;
+            
+            document.getElementById('time').textContent = timeStr;
+            document.title = timeStr;
+
+            const dayIndex = now.getDay();
+            const date = now.getDate();
+            const month = thaiMonths[now.getMonth()];
+            const year = now.getFullYear();
+
+            const dayNameElement = document.getElementById('day-name');
+            const fullDateElement = document.getElementById('full-date');
+
+            dayNameElement.textContent = thaiDays[dayIndex];
+            dayNameElement.style.color = dayColors[dayIndex]; 
+            fullDateElement.textContent = `${date} ${month} ${year}`;
+        }
+
+        setInterval(updateClock, 1000);
+        updateClock();
+    </script>
+</body>
+</html>
